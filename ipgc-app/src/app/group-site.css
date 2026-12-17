@@ -3,3 +3,18 @@
 
 /* Preserve the approved panorama at its native 3:1 ratio on all screen sizes. */
 .group-festival-hero{background:#080808;border-bottom:1px solid var(--group-line)}.group-festival-hero>img{display:block;width:100%;height:auto;max-width:1920px;margin:auto;object-fit:contain}.group-festival-intro{max-width:1280px;margin:0 auto;padding:35px 40px 40px}.group-festival-intro h1{font:400 clamp(32px,4vw,52px)/1.12 Georgia,serif;color:#f7dc9b;margin:0 0 12px}.group-festival-intro p{max-width:760px;color:#e6d9cc;line-height:1.65;font-size:16px;margin:0}@media(max-width:720px){.group-festival-intro{padding:26px 24px 30px}}
+
+/* The next published workshop sits immediately below the homepage hero. */
+.group-upcoming{padding:32px max(24px,calc((100vw - 1200px)/2));background:#0c0909;border-top:1px solid var(--group-line);border-bottom:1px solid var(--group-line)}
+.group-upcoming-banner{display:grid;grid-template-columns:clamp(160px,24vw,250px) minmax(0,1fr);align-items:center;gap:clamp(24px,4vw,56px);padding:20px;background:linear-gradient(120deg,#30090e,#180b0b 70%);border:1px solid #634629;color:var(--group-ink);transition:border-color .2s}
+.group-upcoming-banner:hover,.group-upcoming-banner:focus-visible{border-color:#e6bb65}
+.group-upcoming-banner-no-poster{grid-template-columns:1fr}
+.group-upcoming-art{min-width:0;display:flex;align-items:center;justify-content:center;background:#110809}
+.group-upcoming-art img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:contain}
+.group-upcoming-copy{min-width:0;padding:12px 12px 12px 0}
+.group-upcoming-copy h2{font-size:clamp(27px,3.5vw,45px);margin:8px 0 12px;overflow-wrap:anywhere}
+.group-upcoming-date{color:#f2d8a1;font-size:16px;line-height:1.5;margin:0 0 8px}
+.group-upcoming-models{font-size:14px;color:#e6d9cc;line-height:1.5;margin:0 0 18px}
+.group-upcoming-cta{margin-top:12px;gap:14px}
+@media(max-width:720px){.group-upcoming{padding:22px 20px}.group-upcoming-banner{grid-template-columns:minmax(88px,35%) minmax(0,1fr);gap:14px;padding:12px;align-items:start}.group-upcoming-banner-no-poster{grid-template-columns:1fr}.group-upcoming-copy{padding:0}.group-upcoming-copy .group-kicker{font-size:10px;letter-spacing:.1em}.group-upcoming-copy h2{font-size:clamp(20px,5.6vw,28px);line-height:1.12;margin:5px 0 8px}.group-upcoming-date{font-size:13px;margin:0 0 8px}.group-upcoming-models{font-size:12px;margin:0 0 8px}.group-upcoming-cta{min-height:44px;padding:9px 10px;font-size:12px;gap:7px;margin-top:4px}}
+@media(prefers-reduced-motion:reduce){.group-upcoming-banner{transition:none}}
