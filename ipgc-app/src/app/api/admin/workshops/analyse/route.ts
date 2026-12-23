@@ -1,10 +1,11 @@
 import {NextRequest,NextResponse} from "next/server";import {z} from "zod";
+import {adminHeaders} from "../../../../../lib/cms-access";
 export const runtime="nodejs";export const maxDuration=60;
 const extracted=z.object({title:z.string().nullable(),subtitle:z.string().nullable(),description:z.string().nullable(),workshop_number:z.string().nullable(),workshop_date:z.string().nullable(),start_time:z.string().nullable(),venue:z.string().nullable(),city:z.string().nullable(),mentor:z.string().nullable(),model_name:z.string().nullable(),fee_inr:z.number().nullable(),includes_lunch:z.boolean(),contact_phone:z.string().nullable(),secondary_phone:z.string().nullable()});
 export async function POST(req:NextRequest){
- const base=process.env.SUPABASE_URL,key=process.env.SUPABASE_PUBLISHABLE_KEY,ai=process.env.OPENAI_API_KEY;
- const token=req.headers.get("authorization")?.match(/^Bearer (.+)$/i)?.[1];if(!base||!key)return NextResponse.json({error:"Backend unavailable"},{status:503});if(!token)return NextResponse.json({error:"Sign in first"},{status:401});
- const auth=await fetch(base+"/rest/v1/rpc/ipgc_workshop_admin_list",{method:"POST",headers:{"content-type":"application/json",apikey:key,Authorization:"Bearer "+token},body:"{}",cache:"no-store"});if(!auth.ok)return NextResponse.json({error:"Administrator permission required"},{status:403});
+ const base=process.env.SUPABASE_URL,h=await adminHeaders(req),ai=process.env.OPENAI_API_KEY;
+ if(!base)return NextResponse.json({error:"Backend unavailable"},{status:503});if(!h)return NextResponse.json({error:"Sign in first"},{status:401});
+ const auth=await fetch(base+"/rest/v1/rpc/ipgc_workshop_admin_list",{method:"POST",headers:{"content-type":"application/json",...h},body:"{}",cache:"no-store"});if(!auth.ok)return NextResponse.json({error:"Administrator permission required"},{status:403});
  if(!ai)return NextResponse.json({error:"AI extraction is not configured. Add OPENAI_API_KEY to the IPGC Vercel project, or enter details manually."},{status:503});
  const raw=await req.json().catch(()=>({}));const input=z.object({poster_url:z.string().url().max(1500)}).safeParse(raw);if(!input.success)return NextResponse.json({error:"Valid workshop poster URL required"},{status:400});
  const u=new URL(input.data.poster_url),expected=new URL(base);if(u.origin!==expected.origin||!u.pathname.startsWith("/storage/v1/object/public/ipgc-workshop-posters/"))return NextResponse.json({error:"Only uploaded IPGC workshop posters can be analysed"},{status:400});

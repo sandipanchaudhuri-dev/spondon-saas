@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { GroupFooter, GroupNav } from "../group-site";
-import { magazineIssues, EditorialCredits } from "./issues";
+import { loadMagazineIssues, EditorialCredits } from "./issues";
 import "./magazine.css";
 
 export const metadata: Metadata = { title: "INCLUSÉA Magazine | IPGC", description: "The fashion and lifestyle magazine of IPGC. Explore Issue I — Debut Shoot." };
 
-export default function Page() {
+export const dynamic="force-dynamic";
+export default async function Page() {
+ const magazineIssues=await loadMagazineIssues();
   return <div className="group-site inclusea-site">
     <GroupNav active="/magazine" />
     <main>
