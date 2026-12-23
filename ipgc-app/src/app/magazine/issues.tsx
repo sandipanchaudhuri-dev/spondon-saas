@@ -1,3 +1,4 @@
+import {publicContent} from "../../lib/cms-content";
 export const magazineIssues = [
   {
     slug: "issue-1",
@@ -15,10 +16,12 @@ export const magazineIssues = [
   },
 ];
 
-export function EditorialCredits({ issue }: { issue: typeof magazineIssues[number] }) {
+export async function loadMagazineIssues(){const items=await publicContent("magazine");return items===null?magazineIssues:items.map(c=>({slug:c.slug,number:c.issue_number,title:c.title,description:c.description,wardrobe:c.wardrobe,models:c.models.split(",").map(x=>x.trim()).filter(Boolean),makeup:c.makeup,pages:c.media,credits:c.credits}));}
+
+export function EditorialCredits({ issue }: { issue: typeof magazineIssues[number] & {credits?:string} }) {
   return <dl className="inclusea-credits">
-    <div><dt>Exclusive wardrobe</dt><dd>{issue.wardrobe}</dd></div>
-    <div><dt>Models</dt><dd>{issue.models.join(" · ")}</dd></div>
-    <div><dt>Makeup</dt><dd>{issue.makeup}</dd></div>
+    {issue.wardrobe&&<div><dt>Exclusive wardrobe</dt><dd>{issue.wardrobe}</dd></div>}
+    {issue.models.length>0&&<div><dt>Models</dt><dd>{issue.models.join(" · ")}</dd></div>}
+    {issue.makeup&&<div><dt>Makeup</dt><dd>{issue.makeup}</dd></div>}{issue.credits&&<div><dt>Credits</dt><dd>{issue.credits}</dd></div>}
   </dl>;
 }

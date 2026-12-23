@@ -2,22 +2,22 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { GroupFooter, GroupNav } from "../../group-site";
-import { magazineIssues, EditorialCredits } from "../issues";
+import { loadMagazineIssues, EditorialCredits } from "../issues";
 import "../magazine.css";
 
 type IssueParams = { params: Promise<{ slug: string }> };
 
-export function generateStaticParams() { return magazineIssues.map(({ slug }) => ({ slug })); }
+export const dynamic="force-dynamic";
 
 export async function generateMetadata({ params }: IssueParams): Promise<Metadata> {
   const { slug } = await params;
-  const issue = magazineIssues.find(item => item.slug === slug);
-  return issue ? { title: `${issue.number} — ${issue.title} | INCLUSÉA Magazine`, description: issue.description } : {};
+  const issue = (await loadMagazineIssues()).find(item => item.slug === slug);
+  return issue ? { title: `${issue.number} — ${issue.title} | INCLUSÉA Magazine`, description: issue.description, openGraph:{title:issue.title,description:issue.description,images:[new URL(issue.pages[0].src,"https://www.ipgc.in").href]} } : {};
 }
 
 export default async function IssuePage({ params }: IssueParams) {
   const { slug } = await params;
-  const issue = magazineIssues.find(item => item.slug === slug);
+  const issue = (await loadMagazineIssues()).find(item => item.slug === slug);
   if (!issue) notFound();
   return <div className="group-site inclusea-site">
     <GroupNav active="/magazine" />
